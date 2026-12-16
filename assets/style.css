@@ -53,3 +53,8 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:16px 0 28px;colo
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #research-directions .row{padding-bottom:7px}
 .after{margin:12px 0 0}
+.viewer{max-width:900px;margin:6px auto 40px;padding:0 12px}
+.viewer>p{text-align:center;color:var(--soft);padding:60px 0}
+.sheet{position:relative;background:#fff;margin-bottom:16px;border:1px solid var(--line);box-shadow:0 2px 14px rgb(60 25 15/.12)}
+.sheet canvas{display:block;width:100%;height:auto}
+.sheet a{position:absolute}.sheet a:hover{background:rgb(168 71 47/.14)}

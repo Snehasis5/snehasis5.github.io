@@ -1,0 +1,54 @@
+---
+layout: default
+title: CV
+permalink: /cv/
+---
+<div class="wrap">
+<nav aria-label="CV"><a href="{{ '/' | relative_url }}">&larr; back</a><a class="cv" href="{{ '/assets/cv.pdf' | relative_url }}" download="Snehasis_Mukhopadhyay_CV.pdf"><i class="fa-solid fa-download"></i>Download</a></nav>
+</div>
+<main class="viewer" id="viewer" data-src="{{ '/assets/cv.pdf' | relative_url }}" aria-label="CV of Snehasis Mukhopadhyay">
+<p id="status" role="status">Loading CV&hellip;</p>
+</main>
+<noscript><p class="wrap">Your browser has scripts turned off. <a href="{{ '/assets/cv.pdf' | relative_url }}">Open the PDF</a> instead.</p></noscript>
+<script type="module">
+const box = document.getElementById('viewer'), status = document.getElementById('status');
+try {
+  const cdn = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/';
+  const pdfjs = await import(cdn + 'pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc = cdn + 'pdf.worker.min.mjs';
+  const pdf = await pdfjs.getDocument(box.dataset.src).promise;
+  for (let n = 1; n <= pdf.numPages; n++) {
+    const page = await pdf.getPage(n);
+    const base = page.getViewport({ scale: 1 });
+    // Draw sharper than shown, so the text stays crisp when zoomed
+    const view = page.getViewport({ scale: Math.min(3, box.clientWidth / base.width * Math.max(2, devicePixelRatio)) });
+    const sheet = document.createElement('div');
+    sheet.className = 'sheet';
+    const canvas = document.createElement('canvas');
+    canvas.width = view.width;
+    canvas.height = view.height;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', `CV page ${n} of ${pdf.numPages}`);
+    sheet.append(canvas);
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport: view }).promise;
+    // Keep the links in the PDF clickable
+    for (const a of await page.getAnnotations()) {
+      if (!a.url) continue;
+      const [x1, y1, x2, y2] = base.convertToViewportRectangle(a.rect);
+      const link = document.createElement('a');
+      link.href = a.url;
+      link.setAttribute('aria-label', a.url);
+      link.style.left = Math.min(x1, x2) / base.width * 100 + '%';
+      link.style.top = Math.min(y1, y2) / base.height * 100 + '%';
+      link.style.width = Math.abs(x2 - x1) / base.width * 100 + '%';
+      link.style.height = Math.abs(y2 - y1) / base.height * 100 + '%';
+      sheet.append(link);
+    }
+    status.hidden = true;
+    box.append(sheet);
+  }
+} catch (e) {
+  status.hidden = false;
+  status.innerHTML = `The viewer could not load. <a href="${box.dataset.src}">Open the PDF</a> instead.`;
+}
+</script>
