@@ -44,12 +44,12 @@ h3{font-size:16.5px;line-height:1.4;font-weight:700;margin:0}
 .row p.tldr{color:var(--soft);margin-top:6px}
 .when{font-size:13px;color:var(--soft);padding-top:2px}
 .soft{color:var(--soft)}
-.views{display:grid;grid-template-columns:1fr 250px;gap:36px;align-items:start}
+.views{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:34px;align-items:start}
 figure{margin:0}figure img{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 .inject{border:1.5px dashed var(--accent);border-radius:12px;padding:14px 18px}
 .inject p{font-family:"Spline Sans Mono",monospace;font-size:13.5px;max-width:none}.inject p:last-child{margin:0}
 footer{margin-top:36px;border-top:1px solid var(--line);padding:16px 0 28px;color:var(--soft)}
-@media(max-width:720px){nav{gap:2px 18px}nav .cv{order:-1;flex:0 0 100%;margin:0 0 4px;text-align:center}.quote>div{padding-inline:18px}.wrap{padding:0 18px}.me{float:none;margin:0 0 18px;width:200px}.views{grid-template-columns:1fr;gap:16px}.row{grid-template-columns:1fr}.views figure{max-width:280px}}
+@media(max-width:720px){nav{gap:2px 18px}nav .cv{order:-1;flex:0 0 100%;margin:0 0 4px;text-align:center}.quote>div{padding-inline:18px}.wrap{padding:0 18px}.me{float:none;margin:0 0 18px;width:200px}.views{grid-template-columns:1fr;gap:16px}.row{grid-template-columns:1fr}.views figure{max-width:460px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #research-directions .row{padding-bottom:7px}
 .after{margin:12px 0 0}
@@ -58,3 +58,22 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:16px 0 28px;colo
 .sheet{position:relative;background:#fff;margin-bottom:16px;border:1px solid var(--line);box-shadow:0 2px 14px rgb(60 25 15/.12)}
 .sheet canvas{display:block;width:100%;height:auto}
 .sheet a{position:absolute}.sheet a:hover{background:rgb(168 71 47/.14)}
+.tail{position:sticky;top:20px}
+.tail svg{display:block;width:100%;height:auto;overflow:visible;font:500 14px "Schibsted Grotesk",system-ui,sans-serif}
+.tail text{fill:var(--ink)}.tail .sub{font-size:13px;font-weight:400;fill:var(--soft)}
+.tail path{fill:none;stroke:var(--soft);stroke-width:1.3}
+.tail .curve{stroke:var(--ink);stroke-width:2.6}.tail .fill{fill:var(--field);stroke:none}
+.tail .dots{fill:var(--soft);opacity:.55}
+.tail .cut path{stroke:var(--accent);stroke-dasharray:4 4}.tail .cut text,.tail .hot text:not(.sub){fill:var(--accent)}.tail .hot path{stroke:var(--accent)}
+.tail .risk path{stroke:var(--accent);opacity:.45}.tail .risk circle{fill:var(--accent);transform-box:fill-box;transform-origin:center;transition:transform .5s}
+.tail .risk text{transition:fill .5s}.tail .risk.on text{fill:var(--accent);font-weight:700}.tail .risk.on circle{transform:scale(1.7)}
+.tail .sweep{opacity:0}.tail .sweep path{stroke:var(--accent);stroke-width:2}
+.tail.go .sweep{opacity:1}
+.tail.go .curve{stroke-dasharray:1;animation:draw 1.4s ease-out both}
+.tail.go .dots circle{animation:drop .5s ease-in both}
+.tail.go .risk,.tail.go .fill{opacity:0;transition:opacity .5s}.tail.go .risk.seen,.tail.go .fill.seen{opacity:1}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:none}}
+.tail figcaption{display:flex;gap:12px;align-items:center;justify-content:space-between}
+@media(max-width:920px){.views{grid-template-columns:1fr;gap:16px}.tail{position:static}}
+.tail figcaption .btn{flex:none}@media(max-width:920px){.tail figcaption{margin-bottom:8px}}
