@@ -52,3 +52,4 @@ footer{margin-top:36px;border-top:1px solid var(--line);padding:16px 0 28px;colo
 @media(max-width:720px){nav{gap:2px 18px}nav .cv{order:-1;flex:0 0 100%;margin:0 0 4px;text-align:center}.quote>div{padding-inline:18px}.wrap{padding:0 18px}.me{float:none;margin:0 0 18px;width:200px}.views{grid-template-columns:1fr;gap:16px}.row{grid-template-columns:1fr}.views figure{max-width:280px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #research-directions .row{padding-bottom:7px}
+.after{margin:12px 0 0}
