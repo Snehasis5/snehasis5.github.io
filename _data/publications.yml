@@ -1,0 +1,45 @@
+# Add a paper: copy a block. "badge" is the coloured label, "links" become buttons.
+- title: "DeceptGuard: A Constitutional Oversight Framework for Detecting Deception in LLM Agents"
+  badge: AACL
+  authors: "<u>Snehasis Mukhopadhyay</u>"
+  venue: AACL (Main Conference)
+  year: 2026
+  tldr: "First systematic comparison of black-box, CoT-aware and activation-probe monitoring for agentic deception, across a 12-category taxonomy. A hybrid ensemble reaches 0.934 pAUROC (+0.097 over black-box oversight) on 9,200 execution-verified trajectories."
+  links:
+    - [arXiv, "https://arxiv.org/abs/2603.13791"]
+    - [PDF, "https://arxiv.org/pdf/2603.13791"]
+    - [Code, "https://anonymous.4open.science/r/deceptguard-71CD"]
+    - [Demo, "https://deceptguard.vercel.app"]
+- title: "StegoMemory: Agentic Memory Acts as Covert Steganographic Channel"
+  badge: Pre-print
+  authors: "<u>Snehasis Mukhopadhyay</u> and A. Nair"
+  venue: Pre-print, Ryvane Research
+  year: 2026
+  tldr: "Agent memory works as a covert channel between sessions. Across 14,000 trials on 13 LLMs and 7 steganographic schemes, 20.1% recover the hidden payload exactly and 14.4% do so while evading both task and safety monitors."
+  links:
+    - [arXiv, "https://arxiv.org/abs/2610.04589"]
+    - [PDF, "https://arxiv.org/pdf/2610.04589"]
+    - [Project, "https://ryvane.ai/research/stegomemory"]
+- title: "PAST2HARM: A Simple Adaptive Past Tense Attack for Jailbreaking Multimodal AI"
+  badge: Pre-print
+  authors: "<u>Snehasis Mukhopadhyay</u>"
+  venue: Pre-print
+  year: 2026
+  tldr: "A black-box, gradient-free jailbreak that exposes a temporal generalisation gap in text-to-image safety alignment. Iterative past-tense escalation lifts mean attack success from 33.8% to 62.3%."
+  links:
+    - [arXiv, "https://arxiv.org/abs/2605.27545"]
+    - [PDF, "https://arxiv.org/pdf/2605.27545"]
+    - [Code, "https://anonymous.4open.science/r/PastTenseT2I-7C05/README.md"]
+- title: "AMBEDKAR: A Multi-level Bias Elimination through a Decoding Approach with Knowledge Augmentation for Robust Constitutional Alignment of Language Models"
+  badge: Pre-print
+  authors: "<u>Snehasis Mukhopadhyay</u>, A. Kasat, S. Dubey, R. Karthikeyan, D. Sood, V. Jain, A. Chadha and A. Das"
+  note: Cited in MIT Technology Review
+  venue: Pre-print
+  year: 2025
+  tldr: "Recasts speculative decoding as a fairness mechanism: a constitution-tuned verifier re-ranks draft tokens at inference time. Cuts absolute bias by up to 26.4% (religion) and 23.1% (caste), across 136 castes and 6 religions."
+  links:
+    - [arXiv, "https://arxiv.org/abs/2509.02133"]
+    - [PDF, "https://arxiv.org/pdf/2509.02133"]
+    - [Code, "https://anonymous.4open.science/r/AMBEDKAR-CD5F"]
+    - [Project, "https://www.aiconstitutionofindia.in/"]
+    - [Press, "https://www.technologyreview.com/2025/10/01/1124621/openai-india-caste-bias/"]
